@@ -45,3 +45,8 @@ participants/
 *.pt
 *.pth
 *.onnx
+
+# Outputs of optional local NTU analysis
+ntu_calibration.csv
+fig_D.pdf
+fig_D.png

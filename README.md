@@ -58,9 +58,46 @@ The clean-signal sensitivity sweep uses 200 traces per cell and seed 1. Trajecto
 
 ![Conditional scheduling loss with and without hysteresis](figures/fig_C.png)
 
-## Optional inputs
+## NTU RGB+D 120
 
-Use `--ntu "path/to/skeletons"` with independently licensed NTU RGB+D skeleton files. Tilt estimates are approximate because the coordinates use the Kinect camera frame. The optional calibration file and Figure D are outside this release. Use `--abstract abstract_draft.txt` to count words in a local abstract.
+[Official dataset and access request · ROSE Lab, Nanyang Technological University](https://rose1.ntu.edu.sg/dataset/actionRecognition/)
+
+**The three CSV files and Figures A–C use synthetic motion.** They can be reproduced without an NTU account. The optional `--ntu` analysis lets researchers compare the simulation assumptions with movement in licensed skeleton recordings.
+
+NTU RGB+D 120 extends the original 60-class collection to 120 action classes and 114,480 samples. It includes colour and infrared video, depth maps and 3D skeletons from Kinect v2 cameras. The skeleton format provides 25 joints per frame. The optional reader uses the Kinect coordinates directly, so tilt relative to the camera only approximates tilt relative to the floor.
+
+### Access and permitted use
+
+1. Apply through the [ROSE Lab portal](https://rose1.ntu.edu.sg/dataset/actionRecognition/). Register with an institutional email address, supply the requested supervisor details, submit the application and accept the dataset release agreement.
+2. After approval, download the 3D skeleton data. To cover all four actions below, include the original collection and the extension. A080 is in the extension.
+3. Keep the extracted files outside the repository. The dataset is for non-commercial academic research under ROSE Lab's terms. Redistribution or public release of derived datasets requires the lab's express permission. This repository's MIT license covers the code, not the NTU data.
+
+### Optional local analysis
+
+Place the selected `.skeleton` files directly in one directory. The reader does not scan subdirectories. It uses the following action codes from the [dataset authors' file naming guide](https://github.com/shahroudy/NTURGB-D).
+
+| Filename code | Action | Label in the script |
+|---|---|---|
+| `A008` | Sitting down | `sit` |
+| `A042` | Staggering | `stagger` |
+| `A043` | Falling down | `fall` |
+| `A080` | Squatting down | `squat` |
+
+Run from the project root, replacing the last argument with your local directory. The first command copies the pooled simulation table so the script can skip the full stress test.
+
+```bash
+python -c "import shutil; shutil.copyfile('results/summary_pooled.csv', 'summary_pooled.csv')"
+python onset_retention_full.py --figs-only --ntu "path/to/skeletons"
+```
+
+With usable input, the script writes `ntu_calibration.csv` and Figure D locally. It measures pelvic displacement and trunk tilt using the pelvis and spine-shoulder joints. The optional outputs are excluded from this release.
+
+### Dataset citations
+
+When publishing analyses of NTU recordings, follow the acknowledgement instructions in Section 7 of the [official dataset page](https://rose1.ntu.edu.sg/dataset/actionRecognition/) and cite both papers.
+
+- A. Shahroudy, J. Liu, T.-T. Ng and G. Wang, [NTU RGB+D: A Large Scale Dataset for 3D Human Activity Analysis](https://openaccess.thecvf.com/content_cvpr_2016/papers/Shahroudy_NTU_RGBD_A_CVPR_2016_paper.pdf), CVPR, 2016.
+- J. Liu, A. Shahroudy, M. Perez, G. Wang, L.-Y. Duan and A. C. Kot, [NTU RGB+D 120: A Large-Scale Benchmark for 3D Human Activity Understanding](https://doi.org/10.1109/TPAMI.2019.2916873), IEEE Transactions on Pattern Analysis and Machine Intelligence, 42(10), 2684–2701, 2020.
 
 ## Related manuscript
 
