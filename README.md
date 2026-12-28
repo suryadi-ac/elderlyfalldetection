@@ -1,5 +1,7 @@
 # Onset retention for skeleton-based fall detection
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25710089.svg)](https://doi.org/10.5281/zenodo.25710089)
+
 A change in posture can begin and end between two classifier calls. This simulation compares four ways to schedule inference from a motion gate that tracks trunk tilt and pelvic descent. The proposed edge system uses a ZED 2i stereo camera and an NVIDIA Jetson AGX Orin.
 
 **Scope.** The release tests scheduling on synthetic motion traces. Scheduling delay measures time from a trigger to a request for classification. The simulation does not measure fall detection accuracy, end-to-end device latency or power consumption. No participant recordings, trained models or NTU skeleton files are included.
@@ -98,6 +100,12 @@ When publishing analyses of NTU recordings, follow the acknowledgement instructi
 
 - A. Shahroudy, J. Liu, T.-T. Ng and G. Wang, [NTU RGB+D: A Large Scale Dataset for 3D Human Activity Analysis](https://openaccess.thecvf.com/content_cvpr_2016/papers/Shahroudy_NTU_RGBD_A_CVPR_2016_paper.pdf), CVPR, 2016.
 - J. Liu, A. Shahroudy, M. Perez, G. Wang, L.-Y. Duan and A. C. Kot, [NTU RGB+D 120: A Large-Scale Benchmark for 3D Human Activity Understanding](https://doi.org/10.1109/TPAMI.2019.2916873), IEEE Transactions on Pattern Analysis and Machine Intelligence, 42(10), 2684–2701, 2020.
+
+## Cite the software
+
+Suryadiputra Liawatimena (2026). *Onset-retention scheduling for skeleton-based fall detection on edge hardware* (v1.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25710089](https://doi.org/10.5281/zenodo.25710089)
+
+[GitHub Release v1.0](https://github.com/suryadi-ac/elderlyfalldetection/releases/tag/v1.0) · [Zenodo archive](https://zenodo.org/records/25710089)
 
 ## Related manuscript
 
