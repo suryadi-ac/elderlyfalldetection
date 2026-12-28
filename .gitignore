@@ -1,0 +1,47 @@
+# Python and development environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local configuration and unpublished material
+.env
+.env.*
+*.pem
+*.key
+*.docx
+*.doc
+*.zip
+*.7z
+*.log
+abstract_draft.txt
+*Clearance*.pdf
+*consent*.pdf
+*Consent*.pdf
+
+# Keep recordings, subject data and model weights out of the simulation release
+data/
+raw/
+ntu/
+skeletons/
+recordings/
+participants/
+*.skeleton
+*.svo
+*.svo2
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.pt
+*.pth
+*.onnx

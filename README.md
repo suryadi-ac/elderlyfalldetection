@@ -1,15 +1,17 @@
 # elderlyfalldetection
 
+> **Release status:** This branch contains the project documentation, dependency list and license. The scripts, CSV files and figures described below are pending upload.
+
 Simulation code for the manuscript on **onset-retention scheduling for conditional inference in skeleton-based fall detection** (stereo-camera edge pipeline, ZED 2i + NVIDIA Jetson AGX Orin).
 
 > **Scope.** This repository evaluates only the *scheduling stage* on deterministic tests and synthetic traces. It does **not** contain a trained classifier, accuracy results, Jetson latency, or power measurements. Trajectory parameters are assumptions and are not calibrated to measured motion.
 
-## Contents
+## Simulation package
 
 | File | Purpose |
 |---|---|
 | `onset_retention_full.py` | Regression tests, multi-seed stress tests, sensitivity analysis, figures |
-| `check.py` | Fraction of simulated falls whose final gate value is closed (reported as 0.102 for 500 traces) |
+| `check.py` | Check the fraction of simulated falls with a closed gate in the final frame (reference value 0.102 for 500 traces) |
 | `results/` | CSV files produced by the full run (5 seeds x 500 traces) |
 | `figures/` | `fig_A`, `fig_B`, `fig_C` as PDF and 600-dpi PNG |
 
@@ -18,7 +20,7 @@ Simulation code for the manuscript on **onset-retention scheduling for condition
 Python 3, with `numpy`, `pandas`, `matplotlib` (see `requirements.txt`).
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ## Usage
@@ -26,6 +28,7 @@ pip install -r requirements.txt
 ```bash
 python onset_retention_full.py --quick        # smoke test: 2 seeds x 100 traces
 python onset_retention_full.py                # full run: 5 seeds x 500 traces
+python check.py                               # final-frame check
 python onset_retention_full.py --figs-only    # redraw figures from existing CSV
 python onset_retention_full.py --ntu "path/to/skeletons"   # optional NTU calibration
 python onset_retention_full.py --abstract abstract_draft.txt  # word count
@@ -52,7 +55,7 @@ Do not use any other output if the regression reports FAIL.
 - Trajectories use `default_rng(seed)`; noise uses `default_rng(seed + 10000)`, so trajectories are identical across noise and hysteresis conditions (paired design).
 - Seeds: 0 to 4. Trace length 240 frames at 30 fps, stride S = 10.
 - Units: heights in mm, angles in degrees, time in frames.
-- Record your versions with `pip freeze > requirements-lock.txt`.
+- Record your versions with `python -m pip freeze > requirements-lock.txt`.
 
 ## Limitations
 
@@ -64,8 +67,8 @@ Skeleton files are **not** included. Obtain them from the dataset providers unde
 
 ## Citation
 
-Add the final reference of the published paper here, and the Zenodo DOI of the tagged release.
+Suryadiputra Liawatimena. *Real-Time Elderly Fall Detection Using Stereo Depth Camera With Spine-Aware Skeleton Graph Convolutional Network on Edge Hardware*. Research manuscript.
 
 ## License
 
-Add a license (for example MIT) in `LICENSE` before making the repository public.
+[MIT License](LICENSE). The license covers this project and does not grant rights to third-party datasets.
